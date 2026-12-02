@@ -15,6 +15,10 @@ local.properties
 # Local runtime captures and scratch files
 artifacts/
 .scratch/
+/assets/
+
+# Editor cache excluded from publishing; source projects remain tracked
+/editor-asset/src/main/res3d/AgendaMaterials/.CacheData/
 
 # Signing and local secrets
 *.jks
@@ -22,3 +26,39 @@ artifacts/
 *.p12
 *.pem
 *.env
+
+# >>> pico-cli managed: do not edit >>>
+/.trae/skills/pico-spatial-app-designer/
+/.trae/skills/pico-workflow-integrator/
+/.trae/skills/porting-android-app/
+/.trae/skills/scene-inspector/
+/.trae/skills/spatial-accessibility/
+/.trae/skills/spatial-app-dev-workflow/
+/.trae/skills/spatial-app-onboarding/
+/.trae/skills/spatial-app-performance-analysis-ext/
+/.trae/skills/spatial-app-performance-analysis/
+/.trae/skills/spatial-app-performance-workflow/
+/.trae/skills/spatial-bundle-scene-reader/
+/.trae/skills/spatial-design-to-app/
+/.trae/skills/spatial-editor/
+/.trae/skills/spatial-quality-review/
+/.trae/skills/spatial-sdk-guideline/
+/.trae/skills/spatial-sdk-scene-builder/
+/.trae/skills/spatial-sdk-update/
+/.trae/skills/spatialml-debugging/
+/.trae/skills/spatialml/
+/.trae/skills/threejs-to-spatial/
+/PICO-SPATIAL-AGENTIC-TOOLS.AGENTS.md
+/.pico-env.json
+/.pico/
+/.pico-setup-resources.*.tmp/
+# <<< pico-cli managed <<<
+
+# Host plugin context and Editor machine state
+/AGENTS.md
+**/UserSettings/
+**/Cache/
+**/Library/
+**/ModelView
+**/Performance/
+.vibelab/

@@ -1,0 +1,73 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+)
+
+def Xform "Root"
+{
+    def "AgendaCardMaterialPreview"
+    {
+        def Material "DefaultMaterial" (
+            active = true
+            customData = {
+                bool applyToneMapping = 1
+                string materialType = "SHADER_GRAPH"
+                float opacityThreshold = 0
+                string shaderGraphGuid = "10edc85e-2764-4318-ad08-fafb38aa7815"
+            }
+        )
+        {
+            token outputs:mtlx:surface.connect = </Root/AgendaCardMaterialPreview/DefaultMaterial/PreviewSurface.outputs:out>
+            token outputs:spatial:vertex
+            float2 ui:nodegraph:subgraphOutputs:pos = (377.25, 102.75)
+
+            def Shader "PaperPosition" {
+                uniform token info:id = "ND_position_vector3"
+                string inputs:space = "object"
+                float3 outputs:out
+                float2 ui:nodegraph:node:pos = (-600, -150)
+            }
+            def Shader "GrainScale" {
+                uniform token info:id = "ND_multiply_vector3"
+                float3 inputs:in1.connect = </Root/AgendaCardMaterialPreview/DefaultMaterial/PaperPosition.outputs:out>
+                float3 inputs:in2 = (110, 110, 110)
+                float3 outputs:out
+                float2 ui:nodegraph:node:pos = (-430, -150)
+            }
+            def Shader "PaperGrain" {
+                uniform token info:id = "ND_noise3d_float"
+                float inputs:amplitude = 0.10
+                float inputs:pivot = 0.55
+                float3 inputs:position.connect = </Root/AgendaCardMaterialPreview/DefaultMaterial/GrainScale.outputs:out>
+                float outputs:out
+                float2 ui:nodegraph:node:pos = (-200, -150)
+            }
+            def Shader "PreviewSurface" (
+                active = true
+            )
+            {
+                uniform token info:id = "ND_UsdPreviewSurface_surfaceshader"
+                float inputs:clearcoat = 0.28
+                float inputs:clearcoatRoughness = 0.25
+                color3f inputs:diffuseColor = (0.98, 0.68, 0.22) (
+                    colorSpace = "lin_srgb"
+                )
+                color3f inputs:emissiveColor = (0.12, 0.075, 0.018) (
+                    colorSpace = "lin_srgb"
+                )
+                float inputs:ior = 1.5
+                float inputs:metallic = 0
+                float3 inputs:normal = (0, 0, 1)
+                float inputs:occlusion = 1
+                float inputs:opacity = 1
+                float inputs:opacityThreshold = 0
+                float inputs:roughness.connect = </Root/AgendaCardMaterialPreview/DefaultMaterial/PaperGrain.outputs:out>
+                token outputs:out
+                float2 ui:nodegraph:node:pos = (93.5, 102.75)
+                int ui:nodegraph:node:stackingOrder = 15
+            }
+        }
+    }
+}
+

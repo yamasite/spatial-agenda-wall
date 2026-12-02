@@ -1,0 +1,212 @@
+{
+  "activeScenePath": "Sources/Scenes/Hi.usda",
+  "detail": "full",
+  "scenes": [
+    {
+      "bundlePath": "Sources/Scenes/Hi.usda",
+      "container": {
+        "appContainer": "Stage",
+        "bounded": false,
+        "contentHost": null,
+        "coordinateSystem": "right-handed, meters",
+        "editorType": "Stage",
+        "isDefault": false,
+        "showUISample": false,
+        "sizeDp": null,
+        "sizeMeters": null,
+        "source": "editor-viewport-container-settings",
+        "spaceRequirement": "FullSpace",
+        "unit": "DevicePoint",
+        "usageHint": "Use Stage for immersive unbounded 3D content."
+      },
+      "entities": [
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:hi:Root/AgendaCardMaterialPreview",
+          "name": "AgendaCardMaterialPreview",
+          "parentPath": "Root",
+          "path": "Root/AgendaCardMaterialPreview",
+          "protocolEntityId": "entity_28461764723081258",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              1.399999976158142,
+              -1.2000000476837158
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              2.5,
+              1.7999999523162842,
+              0.10000000149011612
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:hi:Root/AgendaCardMaterialPreview/DefaultMaterial",
+          "name": "DefaultMaterial",
+          "parentPath": "Root/AgendaCardMaterialPreview",
+          "path": "Root/AgendaCardMaterialPreview/DefaultMaterial",
+          "protocolEntityId": "entity_28461764723081259",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "bounds": null,
+          "components": [],
+          "entityId": "scene:hi:Root/AgendaPaper",
+          "name": "AgendaPaper",
+          "parentPath": "Root",
+          "path": "Root/AgendaPaper",
+          "protocolEntityId": "entity_0",
+          "resources": {},
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "entityCount": 3,
+      "guid": "7d5a10f8-dc3e-481d-a62e-eece5ac3e945",
+      "hierarchy": [
+        {
+          "active": true,
+          "children": [
+            {
+              "active": true,
+              "children": [],
+              "entityId": "scene:hi:Root/AgendaCardMaterialPreview/DefaultMaterial",
+              "name": "DefaultMaterial",
+              "path": "Root/AgendaCardMaterialPreview/DefaultMaterial",
+              "protocolEntityId": "entity_28461764723081259",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "type": "Entity"
+            }
+          ],
+          "entityId": "scene:hi:Root/AgendaCardMaterialPreview",
+          "name": "AgendaCardMaterialPreview",
+          "path": "Root/AgendaCardMaterialPreview",
+          "protocolEntityId": "entity_28461764723081258",
+          "transform": {
+            "position": [
+              0,
+              1.399999976158142,
+              -1.2000000476837158
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              2.5,
+              1.7999999523162842,
+              0.10000000149011612
+            ]
+          },
+          "type": "Entity"
+        },
+        {
+          "active": true,
+          "children": [],
+          "entityId": "scene:hi:Root/AgendaPaper",
+          "name": "AgendaPaper",
+          "path": "Root/AgendaPaper",
+          "protocolEntityId": "entity_0",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "type": "Entity"
+        }
+      ],
+      "id": "scene:hi",
+      "name": "Hi",
+      "rootCount": 2,
+      "sourcePath": "Sources/Scenes/Hi.usda",
+      "warnings": []
+    }
+  ],
+  "schemaVersion": "0.1",
+  "scope": "bundle_scenes",
+  "source": "pack_editor_bundle",
+  "sourceTool": "export_bundle_scene_manifest",
+  "warnings": []
+}

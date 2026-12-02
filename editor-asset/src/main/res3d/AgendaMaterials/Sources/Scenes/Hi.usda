@@ -1,0 +1,149 @@
+#usda 1.0
+(
+    customLayerData = {
+        string Copyright = "Copyright 2022 - 2024 PICO. All rights reserved."
+        string RuntimeVersion = "Runtime V6.3.0.0.mol.20261101"
+        string Version = "Spatial Editor V6.3.3"
+    }
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Root"
+{
+    def Cube "AgendaCardMaterialPreview" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float3[] extent = [(-0.1, -0.1, -0.1), (0.1, 0.1, 0.1)]
+        rel material:binding = </Root/AgendaPaper> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double size = 0.20000000298023224
+        quatf xformOp:orient = (1, 0, 0, 0) (
+            customData = {
+                float3 euler = (0, 0, 0)
+            }
+        )
+        float3 xformOp:scale = (2.5, 1.8, 0.1)
+        float3 xformOp:translate = (0, 1.4, -1.2)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Material "DefaultMaterial" (
+            customData = {
+                bool applyToneMapping = 1
+                string materialType = "SHADER_GRAPH"
+                string shaderGraphGuid = "10edc85e-2764-4318-ad08-fafb38aa7815"
+            }
+        )
+        {
+            token outputs:mtlx:surface.connect = </Root/AgendaCardMaterialPreview/DefaultMaterial/PreviewSurface.outputs:out>
+            token outputs:surface.connect = </Root/AgendaCardMaterialPreview/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+            float2 ui:nodegraph:subgraphOutputs:pos = (377.25, 102.75)
+
+            def Shader "PreviewSurface" (
+                active = true
+            )
+            {
+                uniform token info:id = "ND_UsdPreviewSurface_surfaceshader"
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0.01
+                color3f inputs:diffuseColor = (0.18, 0.18, 0.18) (
+                    colorSpace = "lin_srgb"
+                )
+                color3f inputs:emissiveColor = (0, 0, 0) (
+                    colorSpace = "lin_srgb"
+                )
+                float inputs:ior = 1.5
+                float inputs:metallic = 0
+                float3 inputs:normal = (0, 0, 1)
+                float inputs:occlusion = 1
+                float inputs:opacity = 1
+                float inputs:opacityThreshold = 0
+                float inputs:roughness = 0.5
+                float2 ui:nodegraph:node:pos = (93.5, 102.75)
+                int ui:nodegraph:node:stackingOrder = 15
+            }
+
+            def Shader "DefaultSurfaceShader" (
+                active = false
+            )
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                token outputs:surface
+            }
+        }
+    }
+
+    def Material "AgendaPaper" (
+        customData = {
+            bool applyToneMapping = 1
+            string blendingMode = "OPAQUE"
+            string cullingMode = "BACK"
+            bool depthTest = 1
+            bool depthWrite = 1
+            string materialType = "SHADER_GRAPH"
+            float opacityThreshold = 0
+            string shaderGraphGuid = "10edc85e-2764-4318-ad08-fafb38aa7815"
+        }
+    )
+    {
+        token outputs:mtlx:surface.connect = </Root/AgendaPaper/PreviewSurface.outputs:out>
+        token outputs:spatial:vertex
+        float2 ui:nodegraph:subgraphOutputs:pos = (377.25, 102.75)
+
+        def Shader "PaperPosition"
+        {
+            uniform token info:id = "ND_position_vector3"
+            string inputs:space = "object"
+            float3 outputs:out
+            float2 ui:nodegraph:node:pos = (-600, -150)
+        }
+
+        def Shader "GrainScale"
+        {
+            uniform token info:id = "ND_multiply_vector3"
+            float3 inputs:in1.connect = </Root/AgendaPaper/PaperPosition.outputs:out>
+            float3 inputs:in2 = (110, 110, 110)
+            float3 outputs:out
+            float2 ui:nodegraph:node:pos = (-430, -150)
+        }
+
+        def Shader "PaperGrain"
+        {
+            uniform token info:id = "ND_noise3d_float"
+            float inputs:amplitude = 0.1
+            float inputs:pivot = 0.55
+            float3 inputs:position.connect = </Root/AgendaPaper/GrainScale.outputs:out>
+            float outputs:out
+            float2 ui:nodegraph:node:pos = (-200, -150)
+        }
+
+        def Shader "PreviewSurface" (
+            active = true
+        )
+        {
+            uniform token info:id = "ND_UsdPreviewSurface_surfaceshader"
+            float inputs:clearcoat = 0.28
+            float inputs:clearcoatRoughness = 0.25
+            color3f inputs:diffuseColor = (0.98, 0.68, 0.22) (
+                colorSpace = "lin_srgb"
+            )
+            color3f inputs:emissiveColor = (0.12, 0.075, 0.018) (
+                colorSpace = "lin_srgb"
+            )
+            float inputs:ior = 1.5
+            float inputs:metallic = 0
+            float3 inputs:normal = (0, 0, 1)
+            float inputs:occlusion = 1
+            float inputs:opacity = 1
+            float inputs:opacityThreshold = 0
+            float inputs:roughness.connect = </Root/AgendaPaper/PaperGrain.outputs:out>
+            token outputs:out
+            float2 ui:nodegraph:node:pos = (93.5, 102.75)
+            int ui:nodegraph:node:stackingOrder = 15
+        }
+    }
+}
+
